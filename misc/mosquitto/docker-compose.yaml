@@ -1,0 +1,27 @@
+version: "3.9"
+volumes:
+  data:
+services:
+  mosquitto:
+    container_name: "mosquitto"
+    restart: "unless-stopped"
+    environment:
+      - "TZ=Etc/UTC"
+    hostname: "mosquitto"
+    image: "eclipse-mosquitto"
+    ports:
+      - "1883:1883/tcp"
+      - "9001:9001"
+    networks:
+      - default
+    volumes:
+      - "/etc/localtime:/etc/localtime:ro"
+      - "./data:/mosquitto/config"
+      - "./data:/mosquitto/data"
+      - "./data:/mosquitto/log"
+
+networks:
+  default:
+    name: my-main-net
+    external: true
+
